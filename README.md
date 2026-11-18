@@ -51,6 +51,8 @@ const { HAppsClient } = require("./index");
 - `migrateAccount(params)`
 - `submitGameSession(params)`
 
+Profiles include `locale`, the saved portal account language (for example `en` or `pt-BR`), or `null` for guests and accounts without a saved language.
+
 `getProfileByEmail(email)` returns the same profile as `getProfile(publicId)` for
 an existing active profile in your game, linked to an active account with a
 confirmed email. It sends an HMAC-signed POST with the email in the request body.

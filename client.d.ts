@@ -14,6 +14,8 @@ export interface Profile {
   verified: boolean;
   /** Confirmed portal account email; null for guests or unconfirmed addresses. */
   email?: string | null;
+  /** Saved portal account locale, or null for guests and accounts without one. */
+  locale?: string | null;
   registeredAt: string;
 }
 
