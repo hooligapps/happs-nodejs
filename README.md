@@ -48,6 +48,7 @@ const { HAppsClient } = require("./index");
 - `getPayment(orderId)`
 - `createSessionLink(publicId)`
 - `bindUserId(params)`
+- `unlinkGameUser(userId)` — unlink the current portal profile; returns `{ "status": "unlinked" }` or `{ "status": "not_found" }`. The game account is not deleted. Existing launch tokens remain valid until expiry.
 - `migrateAccount(params)`
 - `submitGameSession(params)`
 
@@ -138,8 +139,12 @@ const valid = xoffers.verifyReward({
 Configure `baseUrl` as an origin without a trailing slash. XOffers credentials are
 independent of the Bridge and OIDC credentials. `signIdentity(userId, external?)`
 returns the signed identity; the game supplies `targets` and `locale` separately.
-`queryAssignments(userId, origin?, states?)` queries EVENT assignments and sends
-arrival context. `completeOffer(userId, offerId)` returns the completion response.
+`queryAssignments(userId, origin?, states?, external?)` queries EVENT assignments
+and sends arrival context. The optional `external` contains `provider` and
+`external_id` and must identify a user verified by the game server; `userId` is
+the target game's local user ID. Both external fields must be non-empty strings
+of at most 256 UTF-8 bytes without control characters. `completeOffer(userId, offerId)`
+returns the completion response.
 HTTP errors use `XOffersApiError` with `status` and `response.error.code`.
 Requests have a 10-second timeout by default; redirects and automatic retries are disabled.
 

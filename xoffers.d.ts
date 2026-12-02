@@ -1,5 +1,5 @@
 export interface ExternalIdentity {
-  provider: "steam" | "portal" | "nutaku";
+  provider: string;
   external_id: string;
 }
 export interface Identity {
@@ -94,6 +94,7 @@ export class XOffersClient {
     userId: string,
     origin?: string | null,
     states?: AssignmentState[],
+    external?: ExternalIdentity | null,
   ): Promise<AssignmentsResponse>;
   completeOffer(userId: string, offerId: string): Promise<CompletionResponse>;
 }

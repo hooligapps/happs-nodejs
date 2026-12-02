@@ -68,10 +68,21 @@ class XOffersClient {
     return verifyRewardRequest(this.secret, request);
   }
 
-  queryAssignments(userId, origin = null, states) {
+  queryAssignments(userId, origin = null, states, external = null) {
+    if (external !== null && external !== undefined) {
+      if (typeof external !== "object" || Array.isArray(external)) {
+        throw new TypeError("external must be an object");
+      }
+      for (const field of ["provider", "external_id"]) {
+        const value = external[field];
+        if (typeof value !== "string" || !value || Buffer.byteLength(value, "utf8") > 256 || /[\x00-\x1f\x7f-\x9f]/.test(value)) {
+          throw new TypeError(`external.${field} must be a non-empty string of at most 256 UTF-8 bytes without control characters`);
+        }
+      }
+    }
     return this._post("/api/server/v2/assignments/query/", {
       game_id: this.gameId,
-      user: { user_id: userId },
+      user: { user_id: userId, ...(external != null ? { external: { provider: external.provider, external_id: external.external_id } } : {}) },
       origin,
       ...(states ? { states } : {}),
     });

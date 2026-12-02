@@ -212,6 +212,11 @@ class HAppsClient {
     return this._makeRequest("POST", path, { publicId });
   }
 
+  async unlinkGameUser(userId) {
+    this.assertNonEmptyString(userId, "userId");
+    return this._makeRequest("POST", "/api/v1/bridge/unlink-user", { userId });
+  }
+
   async bindUserId(params) {
     const publicId = HAppsClient.requirePayloadString(params, "publicId");
     const userId = HAppsClient.requirePayloadString(params, "userId");

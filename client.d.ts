@@ -162,6 +162,7 @@ export class HAppsClient {
   getPayment(orderId: string): Promise<PaymentStatus>;
   createSessionLink(publicId: string): Promise<SessionLinkResult>;
   bindUserId(params: BindUserIdParams): Promise<BindUserIdResult>;
+  unlinkGameUser(userId: string): Promise<{ status: "unlinked" | "not_found" }>;
   migrateAccount(params: AccountMigrationParams): Promise<AccountMigrationResult>;
   submitGameSession(params: SubmitGameSessionParams): Promise<SubmitGameSessionResult>;
 
