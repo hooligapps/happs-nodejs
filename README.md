@@ -359,6 +359,14 @@ Expected headers:
 - `x-timestamp`
 - `x-signature`
 
+## Reward postback
+
+Verify the signed request using `verifyHAppsRequest`, then call
+`HAppsClient.parseRewardPostback(req.body)`. The payload contains `grantId`,
+`publicId`, `reward` (`type: "package"`, `packageId`) and `content` (`locale`,
+`title`, `description`, `reward_text`). `reward_text` may be null. Persist
+`grantId` together with the reward to handle repeat deliveries idempotently.
+
 ## JWKS Token Verification Example
 
 Use this when you want local JWT verification via platform JWKS (no API call for token verification):

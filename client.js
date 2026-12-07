@@ -442,6 +442,29 @@ class HAppsClient {
     };
   }
 
+  static parseRewardPostback(payload) {
+    const grantId = HAppsClient.requirePayloadString(payload, "grantId");
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(grantId)) {
+      throw new HAppsClientError("grantId must be a UUID");
+    }
+    const publicId = HAppsClient.requirePayloadString(payload, "publicId");
+    const reward = payload?.reward;
+    const content = payload?.content;
+    if (publicId.length > 128 || reward?.type !== "package") throw new HAppsClientError("Invalid reward postback");
+    const packageId = HAppsClient.requirePayloadString(reward, "packageId");
+    const locale = HAppsClient.requirePayloadString(content, "locale");
+    const title = HAppsClient.requirePayloadString(content, "title");
+    if (packageId.length > 256 || locale.length > 64 || title.length > 256 ||
+        typeof content.description !== "string" || content.description.length > 16384 ||
+        (content.reward_text !== undefined && content.reward_text !== null &&
+         (typeof content.reward_text !== "string" || content.reward_text.length > 1024))) {
+      throw new HAppsClientError("Invalid reward postback content");
+    }
+    return { grantId, publicId, reward: { type: "package", packageId }, content: {
+      locale, title, description: content.description, reward_text: content.reward_text ?? null,
+    } };
+  }
+
   static parsePaymentPostback(payload) {
     const status = HAppsClient.requirePayloadString(payload, "status");
     if (status !== "approved" && status !== "denied") {

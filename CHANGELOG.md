@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog and this project follows Semantic Versioning.
 
+## [1.2.3]
+
+### Added
+- Parse and validate portal reward postbacks with localized content.
+
 ## [1.2.2]
 
 ### Added

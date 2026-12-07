@@ -127,6 +127,13 @@ export type PortalPaymentValidationResponse =
   | { ok: true; product: PortalPaymentValidationProduct }
   | { ok: false; error: string };
 
+export interface PortalRewardPostback {
+  grantId: string;
+  publicId: string;
+  reward: { type: "package"; packageId: string };
+  content: { locale: string; title: string; description: string; reward_text: string | null };
+}
+
 export interface PortalPaymentPostback {
   publicId: string;
   orderId: string;
@@ -182,6 +189,7 @@ export class HAppsClient {
   static verifyHAppsRequest(params: VerifyHAppsRequestParams): true;
   static parsePaymentValidationRequest(payload: any): PortalPaymentValidationRequest;
   static parsePaymentPostback(payload: any): PortalPaymentPostback;
+  static parseRewardPostback(payload: any): PortalRewardPostback;
 }
 
 export class HAppsClientError extends Error {}
